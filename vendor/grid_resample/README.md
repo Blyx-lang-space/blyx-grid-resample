@@ -2,7 +2,9 @@
 
 Track remaining destination rows during raster reprojection and require an explicit nodata audit before release.
 
-Maps, environment and scientific acquisition · framework · 0.1.1
+Maps, environment and scientific acquisition · framework · 0.1.2
+
+Framework bird: Steller's sea eagle.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- rows 3 wrote 3 finish 0 holes 2 filled 2 holes 0
 ## Try the published project
 
 ```sh
-nest demo grid_resample@0.1.1
+nest demo grid_resample@0.1.2
 blyxc native-run grid_resample-demo/main.blyx
 ```
 
-Install with `nest add grid_resample@0.1.1` and import `vendor::grid_resample::grid_resample`.
+Install with `nest add grid_resample@0.1.2` and import `vendor::grid_resample::grid_resample`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
