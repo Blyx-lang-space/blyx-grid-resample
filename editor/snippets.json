@@ -1,0 +1,27 @@
+{
+  "grid_resample_start": {
+    "prefix": "grid_resample_start",
+    "body": "grid_resample_start()",
+    "description": "Grid Resample \u00b7 Track remaining destination rows during raster reprojection and require an explicit nodata audit before release."
+  },
+  "grid_resample_step": {
+    "prefix": "grid_resample_step",
+    "body": "grid_resample_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Grid Resample \u00b7 Track remaining destination rows during raster reprojection and require an explicit nodata audit before release."
+  },
+  "grid_resample_command": {
+    "prefix": "grid_resample_command",
+    "body": "grid_resample_command(${1:snapshot})",
+    "description": "Grid Resample \u00b7 Track remaining destination rows during raster reprojection and require an explicit nodata audit before release."
+  },
+  "grid_resample_replay": {
+    "prefix": "grid_resample_replay",
+    "body": "grid_resample_replay(${1:events}, ${2:values})",
+    "description": "Grid Resample \u00b7 Track remaining destination rows during raster reprojection and require an explicit nodata audit before release."
+  },
+  "Import grid_resample": {
+    "prefix": "use_grid_resample",
+    "body": "use vendor::grid_resample::grid_resample;",
+    "description": "Import the installed Grid Resample module"
+  }
+}

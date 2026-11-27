@@ -1,0 +1,41 @@
+use std::cli;
+use std::text;
+use vendor::grid_resample::grid_resample;
+
+fn main() {
+    let arguments = cli_args();
+    if args_len(arguments) > 0 {
+        if args_len(arguments) % 2 != 0 {
+            stderr_line("Expected event and value pairs");
+            process_exit(2);
+        }
+        let mut live = grid_resample_start();
+        let mut i = 0;
+        while i < args_len(arguments) {
+            let input = args_at(arguments, i + 1);
+            if !text_is_number(input) {
+                stderr_line("Expected a whole numeric event value");
+                process_exit(2);
+            }
+            live = grid_resample_step(live, args_at(arguments, i), text_number(input));
+            let command = grid_resample_command(live);
+            println!(command);
+            if command == "reject" { process_exit(1); }
+            i += 2;
+        }
+        return;
+    }
+    let mut state = grid_resample_start();
+    state = grid_resample_step(state, "rows", 3.0);
+    println!(grid_resample_command(state));
+    state = grid_resample_step(state, "wrote", 3.0);
+    println!(grid_resample_command(state));
+    state = grid_resample_step(state, "finish", 0.0);
+    println!(grid_resample_command(state));
+    state = grid_resample_step(state, "holes", 2.0);
+    println!(grid_resample_command(state));
+    state = grid_resample_step(state, "filled", 2.0);
+    println!(grid_resample_command(state));
+    state = grid_resample_step(state, "holes", 0.0);
+    println!(grid_resample_command(state));
+}

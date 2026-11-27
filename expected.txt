@@ -1,0 +1,6 @@
+allocate_destination
+advance_scanline
+count_nodata
+request_fill
+count_nodata
+finalize_raster
