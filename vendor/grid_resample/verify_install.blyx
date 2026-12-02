@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = grid_resample_verify_install();
+    if failed != 0 {
+        stderr_line("grid_resample: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(grid_resample_check_name(failed));
+        process_exit(1);
+    }
+    println!("grid_resample: installation checks passed");
+}

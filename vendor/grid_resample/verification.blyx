@@ -1,0 +1,64 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use grid_resample;
+
+pub fn grid_resample_verify_install() -> i64 {
+    let mut state = grid_resample_start();
+    state = grid_resample_step(state, "rows", 3.0);
+    if (grid_resample_command(state)) != "allocate_destination" { return 1; }
+    state = grid_resample_step(state, "wrote", 3.0);
+    if (grid_resample_command(state)) != "advance_scanline" { return 2; }
+    state = grid_resample_step(state, "finish", 0.0);
+    if (grid_resample_command(state)) != "count_nodata" { return 3; }
+    state = grid_resample_step(state, "holes", 2.0);
+    if (grid_resample_command(state)) != "request_fill" { return 4; }
+    state = grid_resample_step(state, "filled", 2.0);
+    if (grid_resample_command(state)) != "count_nodata" { return 5; }
+    state = grid_resample_step(state, "holes", 0.0);
+    if (grid_resample_command(state)) != "finalize_raster" { return 6; }
+    if (len(grid_resample_step([], "bad", 0.0))) != 0 { return 7; }
+    if (grid_resample_command(grid_resample_step(grid_resample_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(grid_resample_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "rows");
+    events = args_push(events, "wrote");
+    events = args_push(events, "finish");
+    events = args_push(events, "holes");
+    events = args_push(events, "filled");
+    events = args_push(events, "holes");
+    if (grid_resample_command(grid_resample_replay(events, [3, 3, 0, 2, 2, 0]))) != "finalize_raster" { return 10; }
+    let branch_0 = grid_resample_step([0, 0, 0], "rows", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && grid_resample_command(branch_0) == "allocate_destination") != true { return 11; }
+    let branch_1 = grid_resample_step([1, 1, 0], "wrote", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && grid_resample_command(branch_1) == "advance_scanline") != true { return 12; }
+    let branch_2 = grid_resample_step([1, 0, 0], "finish", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && grid_resample_command(branch_2) == "count_nodata") != true { return 13; }
+    let branch_3 = grid_resample_step([2, 0, 0], "holes", 1.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 1.0 && grid_resample_command(branch_3) == "request_fill") != true { return 14; }
+    let branch_4 = grid_resample_step([3, 0, 0], "filled", 0.0);
+    if (at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && grid_resample_command(branch_4) == "count_nodata") != true { return 15; }
+    let branch_5 = grid_resample_step([2, 0, 0], "holes", 0.0);
+    if (at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && grid_resample_command(branch_5) == "finalize_raster") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn grid_resample_check_name(code: i64) -> str {
+    if code == 1 { return "rows 3.0: allocate_destination"; }
+    if code == 2 { return "wrote 3.0: advance_scanline"; }
+    if code == 3 { return "finish 0.0: count_nodata"; }
+    if code == 4 { return "holes 2.0: request_fill"; }
+    if code == 5 { return "filled 2.0: count_nodata"; }
+    if code == 6 { return "holes 0.0: finalize_raster"; }
+    if code == 7 { return "len(grid_resample_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "grid_resample_command(grid_resample_step(grid_resample_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(grid_resample_replay(args_new(), [1]))"; }
+    if code == 10 { return "grid_resample_command(grid_resample_replay(events, [3, 3, 0, 2, 2, 0]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && grid_resample_command(branch_0) == \"allocate_destination\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && grid_resample_command(branch_1) == \"advance_scanline\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && grid_resample_command(branch_2) == \"count_nodata\""; }
+    if code == 14 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 1.0 && grid_resample_command(branch_3) == \"request_fill\""; }
+    if code == 15 { return "at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && grid_resample_command(branch_4) == \"count_nodata\""; }
+    if code == 16 { return "at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && grid_resample_command(branch_5) == \"finalize_raster\""; }
+    ""
+}
